@@ -92,9 +92,10 @@ jobs:
             --source pbx/asterisk/extensions_custom.conf --owner capstone \
             --append from-internal-custom --check
 
-  # Zeus portal API client (add-on mode, Phase 2): stdlib client implementing
-  # the zeus docs/portal-api.md contract. Tests mock urlopen — no network, no
-  # Zeus, no .env required.
+  # The whole scripts/tests suite — the voice checks, the SMS and Zeus portal
+  # clients (add-on mode, Phase 2, per zeus docs/portal-api.md), the secret and
+  # vault scans, and the NPM, OIDC and dograh checks. Tests mock urlopen and
+  # the PBX, so no network, no Zeus, no .env is required.
   zeus-client:
     name: Scripts tests suite
     runs-on: ubuntu-latest
