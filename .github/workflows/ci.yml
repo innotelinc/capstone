@@ -96,7 +96,7 @@ jobs:
   # the zeus docs/portal-api.md contract. Tests mock urlopen — no network, no
   # Zeus, no .env required.
   zeus-client:
-    name: Zeus portal API client
+    name: Scripts tests suite
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7

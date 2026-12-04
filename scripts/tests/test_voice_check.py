@@ -273,7 +273,19 @@ class VoiceCheckTest(unittest.TestCase):
         api = self.serve_api(self.api_payload())
         code, out = self.run_check(api)
         self.assertEqual(code, 1, out)
-        self.assertIn("OPENSMS_URL", out)
+        # The default payload is the add-on transport: the path is Zeus, with
+        # OpenSMS selected inside it, so the missing piece is the portal
+        # session, not a direct OpenSMS URL.
+        self.assertIn("ZEUS_API_URL/ZEUS_SESSION_TOKEN", out)
+
+    def test_the_missing_setting_is_named_for_the_selected_transport(self):
+        os.environ["VOICE_ALERT_SMS_TO"] = "+15551234567"
+        api = self.serve_api(self.api_payload(
+            push={"configured": False, "to": "", "provider": "opensms",
+                  "gateway": "opensms", "sent": 0, "lastError": None}))
+        code, out = self.run_check(api)
+        self.assertEqual(code, 1, out)
+        self.assertIn("OPENSMS_URL/OPENSMS_API_KEY", out)
 
     def test_a_configured_push_that_is_erroring_fails(self):
         os.environ["VOICE_ALERT_SMS_TO"] = "+15551234567"
