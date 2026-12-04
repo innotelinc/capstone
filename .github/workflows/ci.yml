@@ -101,7 +101,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: Unit tests for the Zeus portal API client
+      - name: scripts/tests suite
         run: python3 -m unittest discover -s scripts/tests -v
 
   # Magnate entitlement gate for the dograh route sync: dry-runs the REAL
@@ -236,7 +236,7 @@ jobs:
       - name: Install dashboard-api dependencies
         run: python3 -m pip install --quiet -r dashboard-backend/requirements.txt
 
-      - name: Unit tests for the tenant gate + the API routes
+      - name: Unit tests for the dashboard backend
         run: python3 -m unittest discover -s dashboard-backend/tests -v
 
   dashboard-build:
